@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>RAFXMODZ STORE — Produk Digital</title>
+  <style>
+    :root{--bg:#080808;--panel:#121212;--panel2:#191919;--red:#ed1c24;--red2:#ff4248;--text:#f5f5f5;--muted:#a4a4a4;--line:#292929}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 80% 0%,#31090b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+    a{color:inherit;text-decoration:none} button{font:inherit;cursor:pointer}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#090909eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{font-weight:900;letter-spacing:1.4px;font-size:19px}.brand span{color:var(--red)}
+    .navlinks{display:flex;gap:22px;color:#c8c8c8;font-size:13px}
+    .btn{border:0;border-radius:10px;background:var(--red);color:white;padding:12px 17px;font-weight:800;box-shadow:0 7px 22px #ed1c242b}
+    .btn:hover{background:var(--red2)} .btn.outline{background:transparent;border:1px solid #733034;box-shadow:none}
+    .hero{padding:76px 0 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ff777b;border:1px solid #692327;background:#230c0e;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1.5px}
+    h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:20px 0 15px;letter-spacing:-2px}
+    h1 span{color:var(--red)} .lead{color:#b7b7b7;line-height:1.7;max-width:570px;font-size:15px}
+    .hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
+    .hero-card{border:1px solid #3b2021;background:linear-gradient(145deg,#1b1112,#101010 65%);border-radius:20px;padding:25px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 70px #0008}
+    .hero-mark{font-size:50px;font-weight:1000;color:var(--red);letter-spacing:-4px;text-shadow:0 0 30px #ed1c2455}
+    .hero-card small{color:#aaa;letter-spacing:2px}.hero-card strong{font-size:23px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+    .stat{background:#0c0c0c;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:18px}.stat span{font-size:11px;color:var(--muted)}
+    section{padding:35px 0 55px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}
+    h2{font-size:28px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.filter{background:#151515;color:#bbb;border:1px solid var(--line);padding:8px 13px;border-radius:30px;font-size:12px}.filter.active{background:#3a1012;color:#fff;border-color:#a82a30}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .product{background:linear-gradient(160deg,#171717,#0f0f0f);border:1px solid var(--line);border-radius:16px;padding:17px;transition:.2s}
+    .product:hover{transform:translateY(-4px);border-color:#7b292d}
+    .product-icon{height:115px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#5b151a,#1b0d0e 55%,#111);display:grid;place-items:center;font-size:43px;margin-bottom:15px}
+    .tag{display:inline-block;color:#ff8b8e;background:#351114;border-radius:5px;padding:5px 7px;font-size:10px;font-weight:800}
+    .product h3{margin:10px 0 6px;font-size:17px}.desc{color:#aaa;font-size:12px;line-height:1.55;min-height:38px}
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}.price{font-size:18px;font-weight:900}.price small{font-size:10px;color:#999;font-weight:400}
+    .buy{padding:9px 12px;font-size:12px}
+    .how{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.step{padding:18px;border:1px solid var(--line);background:var(--panel);border-radius:14px}.step b{color:var(--red);font-size:12px}.step h3{margin:9px 0 6px}.step p{margin:0;color:#aaa;font-size:12px;line-height:1.6}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:#888;font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
+    .modal-box{width:min(500px,100%);max-height:90vh;overflow:auto;background:#141414;border:1px solid #493033;border-radius:18px;padding:22px}
+    .modal-top{display:flex;justify-content:space-between;align-items:center}.close{background:#292929;color:#fff;border:0;border-radius:8px;padding:7px 11px}
+    .field{margin:13px 0}.field label{display:block;color:#bbb;font-size:12px;margin-bottom:7px}.field input{width:100%;background:#090909;border:1px solid #383838;color:white;border-radius:9px;padding:12px;outline:none}
+    .qrbox{background:#0b0b0b;border:1px dashed #6b3336;border-radius:12px;padding:12px;text-align:center;margin:14px 0}
+    .qrbox img{max-width:220px;width:100%;display:none;margin:0 auto 8px;border-radius:8px}.qrhint{color:#aaa;font-size:12px;line-height:1.6}
+    .notice{font-size:11px;color:#aaa;line-height:1.6;margin-top:12px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:52px 0 35px}.hero-card{min-height:190px}.navlinks{display:none}.products{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:460px){.products{grid-template-columns:1fr}.product{display:grid;grid-template-columns:92px 1fr;gap:0 13px}.product-icon{height:92px;grid-row:span 3;margin:0}.product .tag,.product h3,.product .desc,.product .price-row{grid-column:2}.product h3{margin:7px 0 4px}.desc{min-height:0}.price-row{margin-top:10px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">RAFX<span>MODZ</span> STORE</a>
+  <nav class="navlinks"><a href="#produk">Produk</a><a href="#cara-order">Cara Order</a><a href="#kontak">Kontak</a></nav>
+  <a class="btn" href="#produk">Belanja Sekarang</a>
+</div></header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">● DIGITAL PRODUCT STORE</div>
+      <h1>Upgrade kebutuhan digitalmu <span>di sini.</span></h1>
+      <p class="lead">Temukan APK, script, bot, dan panel digital dalam satu tempat. Pilih produk, lakukan pembayaran QRIS, lalu konfirmasi pesanan melalui WhatsApp.</p>
+      <div class="hero-actions"><a class="btn" href="#produk">Lihat Produk</a><a class="btn outline" href="#cara-order">Cara Order</a></div>
+      <div class="stats"><div class="stat"><b>24/7</b><span>Order online</span></div><div class="stat"><b>QRIS</b><span>Pembayaran</span></div><div class="stat"><b>WA</b><span>Konfirmasi</span></div></div>
+    </div>
+    <div class="hero-card"><div><small>WELCOME TO</small><div class="hero-mark">RM.</div></div><div><strong>RAFXMODZ STORE</strong><p class="sub">Simple • Fast • Digital</p></div></div>
+  </div>
+
+  <section id="produk"><div class="wrap">
+    <div class="section-head"><div><h2>Produk Pilihan</h2><div class="sub">Pilih produk untuk mulai memesan.</div></div><div class="sub">Harga contoh — silakan ubah di file website.</div></div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-cat="Semua">Semua</button><button class="filter" data-cat="APK">APK</button><button class="filter" data-cat="Script">Script</button><button class="filter" data-cat="Bot">Bot</button><button class="filter" data-cat="Panel">Panel</button>
+    </div>
+    <div class="products" id="products"></div>
+  </div></section>
+
+  <section id="cara-order"><div class="wrap">
+    <div class="section-head"><div><h2>Cara Order</h2><div class="sub">Proses pemesanan yang simpel.</div></div></div>
+    <div class="how">
+      <div class="step"><b>STEP 01</b><h3>Pilih produk</h3><p>Pilih produk digital yang kamu butuhkan lalu tekan tombol Pesan.</p></div>
+      <div class="step"><b>STEP 02</b><h3>Bayar via QRIS</h3><p>Scan QRIS milik toko. Pastikan nominal dan tujuan pembayaran benar.</p></div>
+      <div class="step"><b>STEP 03</b><h3>Konfirmasi WhatsApp</h3><p>Kirim detail pesanan melalui WhatsApp dan lampirkan bukti pembayaran.</p></div>
+    </div>
+  </div></section>
+</main>
+<footer id="kontak"><div class="wrap foot"><span>© <span id="year"></span> RAFXMODZ STORE. All rights reserved.</span><span>Digital Store • Indonesia</span></div></footer>
+
+<div class="modal" id="orderModal"><div class="modal-box">
+  <div class="modal-top"><h2 style="font-size:21px">Checkout Pesanan</h2><button class="close" id="closeModal">✕</button></div>
+  <p id="chosenProduct" class="sub"></p>
+  <div class="field"><label>Nama pembeli</label><input id="buyerName" placeholder="Masukkan nama kamu"></div>
+  <div class="field"><label>Jumlah</label><input id="qty" type="number" min="1" value="1"></div>
+  <div class="qrbox"><img id="qrImage" src="qris.png" alt="QRIS toko"><div id="qrFallback" class="qrhint">QRIS belum dipasang.<br>Letakkan gambar QRIS dengan nama <b>qris.png</b> di folder yang sama dengan index.html.</div><div class="qrhint" id="totalText"></div></div>
+  <button class="btn" style="width:100%" id="waOrder">Konfirmasi via WhatsApp</button>
+  <p class="notice">Pembayaran QRIS dilakukan manual. Setelah membayar, kirim bukti pembayaran di WhatsApp. Jangan mengirim data rahasia seperti PIN atau OTP.</p>
+</div></div>
+
+<script>
+  // UBAH NOMOR DI BAWAH: gunakan kode negara 62, tanpa tanda + atau angka 0 di depan.
+  const WHATSAPP_NUMBER = "6281234567890";
+
+  // UBAH nama, kategori, harga, dan deskripsi produk sesuai jualanmu.
+  const products = [
+    {id:1,name:"APK Premium",cat:"APK",price:15000,desc:"Aplikasi digital pilihan untuk kebutuhanmu.",icon:"📱"},
+    {id:2,name:"Script Bot",cat:"Script",price:25000,desc:"Script bot siap dikonfigurasi sesuai kebutuhan.",icon:"💻"},
+    {id:3,name:"Bot WhatsApp",cat:"Bot",price:35000,desc:"Paket bot WhatsApp untuk kebutuhan komunitas.",icon:"🤖"},
+    {id:4,name:"Bot Telegram",cat:"Bot",price:30000,desc:"Bot Telegram dengan fitur sesuai paket.",icon:"✈️"},
+    {id:5,name:"Panel Hosting",cat:"Panel",price:20000,desc:"Paket panel digital. Detail melalui admin.",icon:"🖥️"},
+    {id:6,name:"Source Code",cat:"Script",price:40000,desc:"Source code untuk bahan belajar dan pengembangan.",icon:"📦"}
+  ];
+  const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+  const container = document.getElementById("products");
+  let selected = null;
+  function render(category="Semua"){
+    container.innerHTML="";
+    products.filter(p=>category==="Semua"||p.cat===category).forEach(p=>{
+      const el=document.createElement("article"); el.className="product";
+      el.innerHTML=`<div class="product-icon">${p.icon}</div><div><span class="tag">${p.cat}</span><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price-row"><div class="price">${rupiah(p.price)}</div><button class="btn buy" data-id="${p.id}">Pesan</button></div></div>`;
+      container.appendChild(el);
+    });
+    container.querySelectorAll(".buy").forEach(b=>b.addEventListener("click",()=>openOrder(Number(b.dataset.id))));
+  }
+  function openOrder(id){
+    selected=products.find(p=>p.id===id);
+    document.getElementById("chosenProduct").textContent=selected.name+" • "+rupiah(selected.price);
+    document.getElementById("qty").value=1; updateTotal();
+    document.getElementById("orderModal").classList.add("show");
+  }
+  function updateTotal(){
+    if(!selected)return;
+    const qty=Math.max(1,Number(document.getElementById("qty").value)||1);
+    document.getElementById("totalText").textContent="Total pesanan: "+rupiah(selected.price*qty);
+  }
+  document.getElementById("qty").addEventListener("input",updateTotal);
+  document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("orderModal").classList.remove("show"));
+  document.getElementById("orderModal").addEventListener("click",e=>{if(e.target.id==="orderModal")e.currentTarget.classList.remove("show")});
+  document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");render(btn.dataset.cat);
+  }));
+  document.getElementById("waOrder").addEventListener("click",()=>{
+    const name=document.getElementById("buyerName").value.trim();
+    if(!name){alert("Isi nama pembeli terlebih dahulu.");return;}
+    const qty=Math.max(1,Number(document.getElementById("qty").value)||1), total=selected.price*qty;
+    const message=`Halo admin RAFXMODZ STORE, saya ingin memesan:\n\nProduk: ${selected.name}\nKategori: ${selected.cat}\nHarga: ${rupiah(selected.price)}\nJumlah: ${qty}\nTotal: ${rupiah(total)}\nNama: ${name}\n\nSaya akan mengirim bukti pembayaran QRIS.`;
+    if(WHATSAPP_NUMBER==="6281234567890"){alert("Ganti WHATSAPP_NUMBER di index.html dengan nomor WhatsApp tokomu terlebih dahulu.");return;}
+    window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+  });
+  const qr=document.getElementById("qrImage");
+  qr.onload=()=>{qr.style.display="block";document.getElementById("qrFallback").style.display="none"};
+  qr.onerror=()=>{qr.style.display="none";document.getElementById("qrFallback").style.display="block"};
+  document.getElementById("year").textContent=new Date().getFullYear();
+  render();
+</script>
+</body>
+</html>
